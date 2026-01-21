@@ -1,0 +1,237 @@
+/* =========================================
+   REGISTER / AUTH UI (El Gran Destape Style)
+   Archivo recomendado: /css/register.css
+========================================= */
+
+:root{
+  --bg: #f2f2f2;
+  --card: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+
+  --brand: #e30000;        /* rojo principal */
+  --brandDark: #b80000;    /* hover */
+  --brandSoft: rgba(227, 0, 0, .12);
+
+  --shadow: 0 18px 50px rgba(0,0,0,.10);
+  --shadow2: 0 10px 25px rgba(0,0,0,.08);
+
+  --radius: 14px;
+}
+
+*{ box-sizing: border-box; }
+html, body{ height: 100%; }
+
+body{
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(900px 600px at 15% 10%, rgba(227,0,0,.10), transparent 55%),
+    radial-gradient(900px 650px at 85% 20%, rgba(227,0,0,.06), transparent 55%),
+    var(--bg);
+}
+
+/* Layout */
+.auth-shell{
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 28px 16px;
+}
+
+/* Card */
+.auth-card{
+  width: 100%;
+  max-width: 520px; /* register suele ser más largo */
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+  padding: 22px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Banda roja superior */
+.auth-card::before{
+  content:"";
+  position:absolute;
+  top:0; left:0; right:0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--brand), var(--brandDark));
+}
+
+/* Marca */
+.auth-brand{
+  display:flex;
+  gap: 12px;
+  align-items:center;
+  margin-bottom: 14px;
+}
+
+.logo-dot{
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--brand), var(--brandDark));
+  box-shadow: 0 14px 26px rgba(227,0,0,.18);
+}
+
+.auth-brand h1{
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: .2px;
+  text-transform: uppercase;
+}
+
+.auth-brand p{
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Alerts */
+.alert{
+  border-radius: 12px;
+  padding: 12px 12px;
+  font-weight: 700;
+  font-size: 13px;
+  margin: 12px 0 14px;
+  border: 1px solid var(--line);
+}
+
+.alert-error{
+  color: #991b1b;
+  background: var(--brandSoft);
+  border-color: rgba(227,0,0,.22);
+}
+
+.alert ul{ margin:0; padding-left: 18px; }
+
+/* Form */
+.auth-form{
+  display:flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.field{
+  display:flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field > span{
+  font-size: 13px;
+  font-weight: 800;
+  color: rgba(17,24,39,.9);
+}
+
+/* Inputs */
+input{
+  width: 100%;
+  padding: 12px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #fff;
+  outline: none;
+  font-size: 14px;
+  transition: .15s ease;
+}
+
+input::placeholder{
+  color: rgba(107,114,128,.85);
+}
+
+input:focus{
+  border-color: rgba(227,0,0,.50);
+  box-shadow: 0 0 0 5px rgba(227,0,0,.12);
+}
+
+/* Password + botón ver */
+.input-with-btn{
+  display:flex;
+  gap: 8px;
+  align-items:center;
+}
+
+.input-with-btn input{ flex: 1; }
+
+.ghost-btn{
+  border: 1px solid var(--line);
+  background: #fff;
+  color: rgba(17,24,39,.78);
+  padding: 11px 12px;
+  border-radius: 12px;
+  font-weight: 900;
+  font-size: 12px;
+  cursor: pointer;
+  transition: .15s ease;
+  user-select:none;
+  white-space: nowrap;
+}
+
+.ghost-btn:hover{
+  border-color: rgba(227,0,0,.35);
+  box-shadow: 0 0 0 5px rgba(227,0,0,.10);
+}
+
+/* Botón principal */
+.primary-btn{
+  width: 100%;
+  border: 0;
+  cursor: pointer;
+  padding: 12px 14px;
+  border-radius: 12px;
+  color: #fff;
+  font-weight: 900;
+  font-size: 14px;
+  letter-spacing: .2px;
+  background: linear-gradient(135deg, var(--brand), var(--brandDark));
+  box-shadow: 0 14px 26px rgba(227,0,0,.18);
+  transition: transform .12s ease, filter .12s ease;
+}
+
+.primary-btn:hover{
+  transform: translateY(-1px);
+  filter: brightness(1.03);
+}
+
+.primary-btn:active{ transform: translateY(0px); }
+
+/* Links */
+.actions{
+  margin-top: 6px;
+  display:flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.link-btn{
+  color: var(--brandDark);
+  text-decoration: none;
+  font-weight: 900;
+  font-size: 13px;
+  padding: 8px 0;
+}
+.link-btn:hover{ text-decoration: underline; }
+
+/* Nota */
+.auth-footnote{
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 520px){
+  .auth-card{ padding: 18px; }
+  .actions{ justify-content: flex-start; }
+  .logo-dot{ width: 40px; height: 40px; border-radius: 10px; }
+}

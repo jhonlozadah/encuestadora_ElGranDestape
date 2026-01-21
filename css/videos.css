@@ -1,0 +1,97 @@
+.videos-hero{
+  background: #f8f9fa;
+  border: 1px solid rgba(0,0,0,.06);
+  padding: 22px 22px;
+  margin-bottom: 18px;
+}
+.videos-hero h1{
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: .2px;
+}
+.videos-hero .sub{
+  margin-top: 8px;
+  color: #6c757d;
+  font-size: 15px;
+}
+
+/* ====== Grid responsivo 3-2-1 ====== */
+.videos-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+@media (max-width: 991.98px){
+  .videos-grid{ grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 575.98px){
+  .videos-grid{ grid-template-columns: 1fr; }
+}
+
+/* ====== Card ====== */
+.video-card{
+  background: #fff;
+  border: 1px solid rgba(0,0,0,.08);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(0,0,0,.06);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.video-card:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(0,0,0,.10);
+}
+.video-card .meta{
+  padding: 14px 14px 16px;
+}
+.video-card .title{
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.video-card .desc{
+  margin: 0;
+  color: #6c757d;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+/* ====== Wrap del iframe: mantiene proporción y responsivo ====== */
+.video-embed{
+  position: relative;
+  width: 100%;
+  background: #000;
+}
+.video-embed iframe{
+  width: 100% !important;
+  height: 480px; /* desktop */
+  border: 0 !important;
+  display: block;
+}
+@media (max-width: 991.98px){
+  .video-embed iframe{ height: 520px; }
+}
+@media (max-width: 575.98px){
+  .video-embed iframe{ height: 520px; }
+}
+
+/* ====== Barra de sección estilo del sitio (rojo) ====== */
+.section-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#f8f9fa;
+  padding: 10px 16px;
+  border-left: 5px solid #dc3545; /* rojo bootstrap */
+  border: 1px solid rgba(0,0,0,.06);
+  margin-bottom: 14px;
+}
+.section-bar h3{
+  margin:0;
+  font-weight: 800;
+}
+.section-bar .hint{
+  color:#6c757d;
+  font-size:13px;
+}
