@@ -63,7 +63,6 @@ $results = $stmt->fetchAll();
         </nav>
 
         <div class="row">
-            <!-- RESULTADOS -->
             <div class="col-lg-8">
 
                 <div class="bg-light py-2 px-4 mb-3">
@@ -121,10 +120,7 @@ $results = $stmt->fetchAll();
                         <?php endforeach; ?>
                     </div>
                 <?php endif; ?>
-
             </div>
-
-            <!-- SIDEBAR -->
             <div class="col-lg-4 pt-3 pt-lg-0">
                 <div class="bg-light p-4 mb-3">
                     <h5 class="mb-3">Búsqueda</h5>
@@ -140,8 +136,6 @@ $results = $stmt->fetchAll();
                         </div>
                     </form>
                 </div>
-
-                <!-- Aquí luego copiamos: categorías, recientes, tendencias (igual que category.php) -->
             </div>
         </div>
     </div>

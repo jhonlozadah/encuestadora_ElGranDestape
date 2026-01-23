@@ -14,27 +14,17 @@ function fetch_count(PDO $pdo, string $sql, array $params = []): int {
     $stmt->execute($params);
     return (int)($stmt->fetchColumn() ?? 0);
 }
-
-// Posts
 $totalPosts      = fetch_count($pdo, "SELECT COUNT(*) FROM posts");
 $publishedPosts  = fetch_count($pdo, "SELECT COUNT(*) FROM posts WHERE status = 'published' AND (published_at IS NULL OR published_at <= NOW())");
 $draftPosts      = fetch_count($pdo, "SELECT COUNT(*) FROM posts WHERE status <> 'published'");
-
-// Users
 $totalUsers      = fetch_count($pdo, "SELECT COUNT(*) FROM users");
 $activeUsers     = fetch_count($pdo, "SELECT COUNT(*) FROM users WHERE status = 'active'");
-
-// Categories
 $totalCategories = fetch_count($pdo, "SELECT COUNT(*) FROM categories");
 $activeCategories= fetch_count($pdo, "SELECT COUNT(*) FROM categories WHERE is_active = 1");
-
-// Comments (ajusta si tus estados difieren)
 $totalComments   = fetch_count($pdo, "SELECT COUNT(*) FROM comments");
 $approvedComments= fetch_count($pdo, "SELECT COUNT(*) FROM comments WHERE status = 'approved'");
 $pendingComments = fetch_count($pdo, "SELECT COUNT(*) FROM comments WHERE status = 'pending'");
 $rejectedComments= fetch_count($pdo, "SELECT COUNT(*) FROM comments WHERE status = 'rejected'");
-
-// Consultas
 $totalConsultas  = fetch_count($pdo, "SELECT COUNT(*) FROM consultas");
 $nuevasConsultas = fetch_count($pdo, "SELECT COUNT(*) FROM consultas WHERE estado = 'nuevo'");
 $leidasConsultas = fetch_count($pdo, "SELECT COUNT(*) FROM consultas WHERE estado = 'leido'");
@@ -46,16 +36,12 @@ $recentPosts = $pdo->query("
     ORDER BY COALESCE(published_at, created_at) DESC
     LIMIT 6
 ")->fetchAll(PDO::FETCH_ASSOC);
-
-// Últimos usuarios
 $recentUsers = $pdo->query("
     SELECT id, name, email, status, created_at
     FROM users
     ORDER BY created_at DESC
     LIMIT 6
 ")->fetchAll(PDO::FETCH_ASSOC);
-
-// Últimos comentarios (muestra status)
 $recentComments = $pdo->query("
     SELECT id, post_id, guest_name, guest_email, status, created_at
     FROM comments
@@ -63,7 +49,6 @@ $recentComments = $pdo->query("
     LIMIT 6
 ")->fetchAll(PDO::FETCH_ASSOC);
 
-// Últimas consultas
 $recentConsultas = $pdo->query("
     SELECT id, nombre, email, asunto, estado, created_at
     FROM consultas
@@ -87,8 +72,6 @@ $recentConsultas = $pdo->query("
 <body>
 
 <div class="d-flex">
-
-  <!-- SIDEBAR -->
   <aside class="sidebar p-3">
     <div class="brand mb-4">
       <div class="logo">EGD</div>
@@ -110,8 +93,6 @@ $recentConsultas = $pdo->query("
       <a class="danger" href="../auth/logout.php"><i class="bi bi-box-arrow-right"></i> Cerrar sesión</a>
     </nav>
   </aside>
-
-  <!-- CONTENT -->
   <main class="flex-grow-1 content">
 
     <header class="topbar mb-4">

@@ -574,8 +574,6 @@ require __DIR__ . '/inc/header.php';
             </form>
           </div>
         </div>
-
-        <!-- Categorías -->
         <div class="pb-3">
           <div class="bg-light py-2 px-4 mb-3">
             <h3 class="m-0">Categorías</h3>
@@ -621,8 +619,6 @@ require __DIR__ . '/inc/header.php';
             <?php endforeach; ?>
           <?php endif; ?>
         </div>
-
-        <!-- Tendencias -->
         <div class="pb-3">
           <div class="bg-light py-2 px-4 mb-3">
             <h3 class="m-0">Tendencias</h3>

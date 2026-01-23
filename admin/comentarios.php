@@ -17,7 +17,7 @@ function flash_redirect(string $url, string $type, string $msg): void {
 $search   = trim((string)($_GET['q'] ?? ''));
 $statusF  = trim((string)($_GET['status'] ?? ''));
 $postF    = trim((string)($_GET['post_id'] ?? ''));
-$typeF    = trim((string)($_GET['type'] ?? '')); // guest|user
+$typeF    = trim((string)($_GET['type'] ?? '')); 
 $dateFrom = trim((string)($_GET['from'] ?? ''));
 $dateTo   = trim((string)($_GET['to'] ?? ''));
 $page     = max(1, (int)($_GET['page'] ?? 1));
@@ -25,9 +25,6 @@ $page     = max(1, (int)($_GET['page'] ?? 1));
 $perPage = 10;
 $offset  = ($page - 1) * $perPage;
 
-/* -------------------------
-   Acciones POST (CRUD)
-------------------------- */
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $action = (string)($_POST['action'] ?? '');
 
@@ -98,9 +95,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   }
 }
 
-/* -------------------------
-   Para filtro: posts recientes
-------------------------- */
 $postsFilter = $pdo->query("
   SELECT id, title
   FROM posts
@@ -108,9 +102,6 @@ $postsFilter = $pdo->query("
   LIMIT 200
 ")->fetchAll(PDO::FETCH_ASSOC);
 
-/* -------------------------
-   WHERE dinámico
-------------------------- */
 $where = [];
 $params = [];
 
@@ -159,9 +150,6 @@ if ($dateTo !== '') {
 
 $whereSql = $where ? ('WHERE ' . implode(' AND ', $where)) : '';
 
-/* -------------------------
-   Total + paginación
-------------------------- */
 $st = $pdo->prepare("
   SELECT COUNT(*) 
   FROM comments cm
@@ -175,9 +163,6 @@ $totalRows = (int)($st->fetchColumn() ?? 0);
 $totalPages = max(1, (int)ceil($totalRows / $perPage));
 if ($page > $totalPages) { $page = $totalPages; $offset = ($page - 1) * $perPage; }
 
-/* -------------------------
-   Lista
-------------------------- */
 $sql = "
   SELECT
     cm.id, cm.post_id, cm.parent_id, cm.user_id,
@@ -223,7 +208,6 @@ function build_url(array $extra = []): string {
   <link rel="stylesheet" href="../css/comentarios.css">
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <style>
-/* mini estilos dropdown */
 .drop { position: relative; display:inline-block; }
 .dropmenu{
   display:none; position:absolute; right:0; top:110%;
@@ -463,7 +447,6 @@ function build_url(array $extra = []): string {
   </main>
 </div>
 
-<!-- Modal editar -->
 <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
   <div class="modal" role="dialog" aria-modal="true">
     <div class="modal-head">
@@ -517,7 +500,6 @@ function build_url(array $extra = []): string {
   Swal.fire({ icon, title: msg, timer: 2200, showConfirmButton: false });
 })();
 
-// dropdown simple (sin librerías)
 document.querySelectorAll('.drop [data-more]').forEach(btn => {
   btn.addEventListener('click', () => {
     const menu = btn.parentElement.querySelector('.dropmenu');
@@ -557,7 +539,6 @@ btnCancel?.addEventListener('click', closeModal);
 backdrop?.addEventListener('click', (e) => { if (e.target === backdrop) closeModal(); });
 window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && backdrop.style.display === 'flex') closeModal(); });
 
-/* Editar: carga JSON */
 document.querySelectorAll('[data-edit-id]').forEach(btn => {
   btn.addEventListener('click', async () => {
     const id = btn.getAttribute('data-edit-id');
@@ -593,7 +574,6 @@ document.querySelectorAll('[data-edit-id]').forEach(btn => {
   });
 });
 
-/* Confirmaciones */
 document.querySelectorAll('.frmDelete').forEach(frm => {
   frm.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -625,7 +605,6 @@ document.querySelectorAll('.frmStatus').forEach(frm => {
   });
 });
 
-/* Validación modal */
 form?.addEventListener('submit', (e) => {
   if (!f_content.value.trim()){
     e.preventDefault();

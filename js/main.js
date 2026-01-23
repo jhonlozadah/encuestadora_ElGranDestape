@@ -1,8 +1,6 @@
 (function ($) {
     "use strict";
-    
-    // Dropdown on mouse hover
-    $(document).ready(function () {
+        $(document).ready(function () {
         function toggleNavbarMethod() {
             if ($(window).width() > 992) {
                 $('.navbar .dropdown').on('mouseover', function () {
@@ -18,8 +16,6 @@
         $(window).resize(toggleNavbarMethod);
     });
     
-    
-    // Back to top button
     $(window).scroll(function () {
         if ($(this).scrollTop() > 100) {
             $('.back-to-top').fadeIn('slow');
@@ -32,8 +28,6 @@
         return false;
     });
 
-
-    // Tranding carousel
     $(".tranding-carousel").owlCarousel({
         autoplay: true,
         smartSpeed: 2000,
@@ -47,8 +41,6 @@
         ]
     });
 
-
-    // Carousel item 1
     $(".carousel-item-1").owlCarousel({
         autoplay: true,
         smartSpeed: 1500,
@@ -62,7 +54,6 @@
         ]
     });
 
-    // Carousel item 2
     $(".carousel-item-2").owlCarousel({
         autoplay: true,
         smartSpeed: 1000,
@@ -86,9 +77,6 @@
             }
         }
     });
-
-
-    // Carousel item 3
     $(".carousel-item-3").owlCarousel({
         autoplay: true,
         smartSpeed: 1000,
@@ -115,10 +103,7 @@
             }
         }
     });
-    
-
-    // Carousel item 4
-    $(".carousel-item-4").owlCarousel({
+        $(".carousel-item-4").owlCarousel({
         autoplay: true,
         smartSpeed: 1000,
         margin: 30,
@@ -149,4 +134,3 @@
     });
     
 })(jQuery);
-

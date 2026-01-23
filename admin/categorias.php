@@ -42,17 +42,13 @@ function flash_redirect(string $url, string $type, string $msg): void {
   exit;
 }
 
-/* =========================
-   Filtros
-========================= */
 $search   = trim((string)($_GET['q'] ?? ''));
-$statusF  = (string)($_GET['status'] ?? '');       // '1' / '0' / ''
-$parentF  = (string)($_GET['parent'] ?? '');       // id / '0' / ''
+$statusF  = (string)($_GET['status'] ?? '');      
+$parentF  = (string)($_GET['parent'] ?? '');       
 $dateFrom = trim((string)($_GET['from'] ?? ''));
 $dateTo   = trim((string)($_GET['to'] ?? ''));
 
-/* sort seguro (whitelist) */
-$sort = (string)($_GET['sort'] ?? 'orden');        // orden | nombre | recientes
+$sort = (string)($_GET['sort'] ?? 'orden');     
 $allowedSort = ['orden', 'nombre', 'recientes'];
 if (!in_array($sort, $allowedSort, true)) $sort = 'orden';
 
@@ -61,9 +57,6 @@ $page = max(1, (int)($_GET['page'] ?? 1));
 $perPage = 10;
 $offset  = ($page - 1) * $perPage;
 
-/* =========================
-   POST actions
-========================= */
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $action = (string)($_POST['action'] ?? '');
 
@@ -85,8 +78,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($name === '') {
       flash_redirect('categorias.php', 'error', 'El nombre de la categoría es obligatorio.');
     }
-
-    // slug: si no lo ponen, se genera. Si lo ponen, se normaliza.
     $base = ($slugIn !== '') ? slugify($slugIn) : slugify($name);
 
     try {
@@ -153,14 +144,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($id <= 0) flash_redirect('categorias.php', 'error', 'ID inválido.');
 
     try {
-      // Evitar borrar si tiene posts asociados
       $st = $pdo->prepare("SELECT COUNT(*) FROM posts WHERE category_id = :id");
       $st->execute(['id' => $id]);
       if ((int)$st->fetchColumn() > 0) {
         flash_redirect('categorias.php', 'error', 'No se puede eliminar: hay publicaciones asociadas.');
       }
-
-      // Evitar borrar si tiene hijos
       $st = $pdo->prepare("SELECT COUNT(*) FROM categories WHERE parent_id = :id");
       $st->execute(['id' => $id]);
       if ((int)$st->fetchColumn() > 0) {
@@ -177,9 +165,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   }
 }
 
-/* =========================
-   Select padres (para filtros y modal)
-========================= */
 $parents = $pdo->query("
   SELECT id, name
   FROM categories
@@ -187,9 +172,6 @@ $parents = $pdo->query("
   ORDER BY sort_order ASC, name ASC
 ")->fetchAll(PDO::FETCH_ASSOC);
 
-/* =========================
-   WHERE dinámico
-========================= */
 $where = [];
 $params = [];
 
@@ -201,14 +183,11 @@ if ($search !== '') {
   $params['q3'] = $like;
 }
 
-
-/* estado */
 if ($statusF === '1' || $statusF === '0') {
   $where[] = "c.is_active = :active";
   $params['active'] = (int)$statusF;
 }
 
-/* padre */
 if ($parentF !== '') {
   if ($parentF === '0') {
     $where[] = "c.parent_id IS NULL";
@@ -218,7 +197,6 @@ if ($parentF !== '') {
   }
 }
 
-/* fechas */
 if ($dateFrom !== '') {
   $ts = strtotime($dateFrom . ' 00:00:00');
   if ($ts !== false) {
@@ -236,16 +214,10 @@ if ($dateTo !== '') {
 
 $whereSql = $where ? ('WHERE ' . implode(' AND ', $where)) : '';
 
-/* =========================
-   ORDER BY seguro
-========================= */
 $orderBy = "c.sort_order ASC, c.name ASC";
 if ($sort === 'nombre')   $orderBy = "c.name ASC";
 if ($sort === 'recientes') $orderBy = "COALESCE(c.updated_at, c.created_at) DESC";
 
-/* =========================
-   Totales + paginación
-========================= */
 $st = $pdo->prepare("SELECT COUNT(*) FROM categories c $whereSql");
 foreach ($params as $k => $v) {
   $st->bindValue(':' . $k, $v, is_int($v) ? PDO::PARAM_INT : PDO::PARAM_STR);
@@ -259,9 +231,6 @@ if ($page > $totalPages) {
   $offset = ($page - 1) * $perPage;
 }
 
-/* =========================
-   Lista (FIX HY093: bind + execute() sin array)
-========================= */
 $sql = "
   SELECT
     c.id, c.parent_id, c.name, c.slug, c.description, c.sort_order, c.is_active, c.created_at, c.updated_at,
@@ -276,23 +245,17 @@ $sql = "
 
 $st = $pdo->prepare($sql);
 
-/* bind filtros */
 foreach ($params as $k => $v) {
   $st->bindValue(':' . $k, $v, is_int($v) ? PDO::PARAM_INT : PDO::PARAM_STR);
 }
 
-/* bind paginación */
 $st->bindValue(':lim', (int)$perPage, PDO::PARAM_INT);
 $st->bindValue(':off', (int)$offset, PDO::PARAM_INT);
 
-/* ✅ execute sin array (evita HY093) */
 $st->execute();
 
 $cats = $st->fetchAll(PDO::FETCH_ASSOC);
 
-/* =========================
-   Flash + helpers
-========================= */
 $flashType = (string)($_GET['flash'] ?? '');
 $flashMsg  = (string)($_GET['msg'] ?? '');
 
@@ -307,7 +270,6 @@ function build_url(array $extra = []): string {
 
 $userName = (string)($_SESSION['user']['name'] ?? 'Admin');
 ?>
-
 <!doctype html>
 <html lang="es">
 <head>
@@ -484,8 +446,6 @@ $userName = (string)($_SESSION['user']['name'] ?? 'Admin');
     </section>
   </main>
 </div>
-
-<!-- Modal -->
 <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
   <div class="modal" role="dialog" aria-modal="true">
     <div class="modal-head">
@@ -551,7 +511,6 @@ $userName = (string)($_SESSION['user']['name'] ?? 'Admin');
 </div>
 
 <script>
-/* Flash SweetAlert */
 (function(){
   const type = <?= json_encode($flashType) ?>;
   const msg  = <?= json_encode($flashMsg) ?>;
@@ -559,8 +518,6 @@ $userName = (string)($_SESSION['user']['name'] ?? 'Admin');
   const icon = (type === 'success') ? 'success' : (type === 'error' ? 'error' : 'info');
   Swal.fire({ icon, title: msg, timer: 2200, showConfirmButton: false });
 })();
-
-/* Modal control */
 const backdrop = document.getElementById('modalBackdrop');
 const btnOpen  = document.getElementById('btnOpenCreate');
 const btnClose = document.getElementById('btnCloseModal');
@@ -634,7 +591,6 @@ document.querySelectorAll('[data-edit]').forEach(btn => {
   });
 });
 
-/* Delete confirm */
 document.querySelectorAll('.frmDelete').forEach(frm => {
   frm.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -651,7 +607,6 @@ document.querySelectorAll('.frmDelete').forEach(frm => {
   });
 });
 
-/* Validación mínima */
 form?.addEventListener('submit', (e) => {
   const name = f_name.value.trim();
   if (!name){

@@ -1,8 +1,3 @@
-/* =========================================
-   REGISTER / AUTH UI (El Gran Destape Style)
-   Archivo recomendado: /css/register.css
-========================================= */
-
 :root{
   --bg: #f2f2f2;
   --card: #ffffff;
@@ -10,8 +5,8 @@
   --muted: #6b7280;
   --line: #e5e7eb;
 
-  --brand: #e30000;        /* rojo principal */
-  --brandDark: #b80000;    /* hover */
+  --brand: #e30000;      
+  --brandDark: #b80000;  
   --brandSoft: rgba(227, 0, 0, .12);
 
   --shadow: 0 18px 50px rgba(0,0,0,.10);
@@ -33,18 +28,15 @@ body{
     var(--bg);
 }
 
-/* Layout */
 .auth-shell{
   min-height: 100%;
   display: grid;
   place-items: center;
   padding: 28px 16px;
 }
-
-/* Card */
 .auth-card{
   width: 100%;
-  max-width: 520px; /* register suele ser más largo */
+  max-width: 520px;
   background: var(--card);
   border: 1px solid var(--line);
   box-shadow: var(--shadow);
@@ -53,8 +45,6 @@ body{
   position: relative;
   overflow: hidden;
 }
-
-/* Banda roja superior */
 .auth-card::before{
   content:"";
   position:absolute;
@@ -63,7 +53,6 @@ body{
   background: linear-gradient(90deg, var(--brand), var(--brandDark));
 }
 
-/* Marca */
 .auth-brand{
   display:flex;
   gap: 12px;
@@ -92,8 +81,6 @@ body{
   color: var(--muted);
   font-size: 13px;
 }
-
-/* Alerts */
 .alert{
   border-radius: 12px;
   padding: 12px 12px;
@@ -110,8 +97,6 @@ body{
 }
 
 .alert ul{ margin:0; padding-left: 18px; }
-
-/* Form */
 .auth-form{
   display:flex;
   flex-direction: column;
@@ -130,8 +115,6 @@ body{
   font-weight: 800;
   color: rgba(17,24,39,.9);
 }
-
-/* Inputs */
 input{
   width: 100%;
   padding: 12px 12px;
@@ -151,8 +134,6 @@ input:focus{
   border-color: rgba(227,0,0,.50);
   box-shadow: 0 0 0 5px rgba(227,0,0,.12);
 }
-
-/* Password + botón ver */
 .input-with-btn{
   display:flex;
   gap: 8px;
@@ -180,7 +161,6 @@ input:focus{
   box-shadow: 0 0 0 5px rgba(227,0,0,.10);
 }
 
-/* Botón principal */
 .primary-btn{
   width: 100%;
   border: 0;
@@ -203,7 +183,6 @@ input:focus{
 
 .primary-btn:active{ transform: translateY(0px); }
 
-/* Links */
 .actions{
   margin-top: 6px;
   display:flex;
@@ -221,7 +200,6 @@ input:focus{
 }
 .link-btn:hover{ text-decoration: underline; }
 
-/* Nota */
 .auth-footnote{
   margin-top: 12px;
   color: var(--muted);
@@ -229,7 +207,6 @@ input:focus{
   text-align: center;
 }
 
-/* Responsive */
 @media (max-width: 520px){
   .auth-card{ padding: 18px; }
   .actions{ justify-content: flex-start; }

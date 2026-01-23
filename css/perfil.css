@@ -4,8 +4,8 @@
       --line:rgba(255,255,255,.10);
       --text:#fff;
       --muted:rgba(255,255,255,.70);
-      --primary:#e30000;         /* rojo del sitio */
-      --primary2:#b80000;        /* hover */
+      --primary:#e30000;      
+      --primary2:#b80000;      
       --shadow: 0 18px 55px rgba(0,0,0,.45);
       --success:#22c55e;
       --danger:#ff4d4f;

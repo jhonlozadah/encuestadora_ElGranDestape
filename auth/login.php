@@ -5,8 +5,6 @@ require_once __DIR__ . '/../inc/config.php';
 require_once __DIR__ . '/../inc/db.php';
 
 $pdo = db();
-
-// Si ya está logueado, redirige
 if (!empty($_SESSION['user'])) {
     $role = $_SESSION['user']['role'] ?? 'user';
     header('Location: ' . BASE_URL . ($role === 'admin' ? '/admin/dashboard.php' : '/user/profile.php'));
@@ -54,7 +52,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } elseif (!password_verify($password, (string)$user['password_hash'])) {
             $error = 'Credenciales incorrectas.';
         } else {
-            // ✅ Sesión
             $_SESSION['user'] = [
                 'id'    => (int)$user['id'],
                 'name'  => (string)$user['name'],
@@ -62,7 +59,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'role'  => (string)$user['role'],
             ];
 
-            // ✅ Redirección
             if (($_SESSION['user']['role'] ?? 'user') === 'admin') {
                 header('Location: ' . BASE_URL . '/admin/dashboard.php');
             } else {

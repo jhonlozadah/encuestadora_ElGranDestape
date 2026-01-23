@@ -15,7 +15,6 @@
   font-size: 15px;
 }
 
-/* ====== Grid responsivo 3-2-1 ====== */
 .videos-grid{
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -28,7 +27,6 @@
   .videos-grid{ grid-template-columns: 1fr; }
 }
 
-/* ====== Card ====== */
 .video-card{
   background: #fff;
   border: 1px solid rgba(0,0,0,.08);
@@ -56,8 +54,6 @@
   font-size: 14px;
   line-height: 1.45;
 }
-
-/* ====== Wrap del iframe: mantiene proporción y responsivo ====== */
 .video-embed{
   position: relative;
   width: 100%;
@@ -65,7 +61,7 @@
 }
 .video-embed iframe{
   width: 100% !important;
-  height: 480px; /* desktop */
+  height: 480px;
   border: 0 !important;
   display: block;
 }
@@ -76,14 +72,13 @@
   .video-embed iframe{ height: 520px; }
 }
 
-/* ====== Barra de sección estilo del sitio (rojo) ====== */
 .section-bar{
   display:flex;
   align-items:center;
   justify-content:space-between;
   background:#f8f9fa;
   padding: 10px 16px;
-  border-left: 5px solid #dc3545; /* rojo bootstrap */
+  border-left: 5px solid #dc3545;
   border: 1px solid rgba(0,0,0,.06);
   margin-bottom: 14px;
 }

@@ -2,8 +2,6 @@
       background: #f4f6fb;
       font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
-
-    /* Sidebar */
     .sidebar {
       width: 260px;
       background: linear-gradient(180deg,#0f172a,#020617);
@@ -54,7 +52,6 @@
       font-weight: 700;
     }
 
-    /* Content */
     .content {
       padding: 30px;
     }

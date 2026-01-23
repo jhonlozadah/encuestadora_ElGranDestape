@@ -123,8 +123,6 @@ require __DIR__ . '/inc/header.php';
           </div>
         </div>
       </div>
-
-      <!-- FORM -->
       <div class="col-md-7">
         <div class="bg-light mb-3" style="padding: 30px;">
           <h6 class="font-weight-bold mb-3">Formulario de contacto</h6>
@@ -195,19 +193,13 @@ require __DIR__ . '/inc/header.php';
                 required
               ><?= h($mensaje) ?></textarea>
             </div>
-
             <button class="btn btn-primary font-weight-semi-bold px-4" style="height: 50px;" type="submit">
               Enviar consulta
             </button>
-
           </form>
-
         </div>
       </div>
-
     </div>
-
   </div>
 </div>
-
 <?php require __DIR__ . '/inc/footer.php'; ?>

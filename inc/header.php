@@ -76,7 +76,6 @@ $active_page = $active_page ?? 'home';
             </button>
 
             <div class="collapse navbar-collapse justify-content-between px-0 px-lg-3" id="navbarCollapse">
-                        <!-- MENÚ PRINCIPAL -->
             <div class="navbar-nav mr-auto py-0">
                 <a href="<?= BASE_URL ?>/index.php"
                 class="nav-item nav-link <?= ($active_page ?? '') === 'home' ? 'active' : '' ?>">
@@ -103,18 +102,14 @@ $active_page = $active_page ?? 'home';
                     Contacto
                 </a>
             </div>
-
-            <!-- SESIÓN / PERFIL -->
             <div class="navbar-nav ml-auto align-items-center">
 
                 <?php if (empty($_SESSION['user'])): ?>
-                    <!-- NO LOGUEADO -->
                     <a href="<?= BASE_URL ?>/auth/login.php" class="btn btn-sm btn-primary px-3 ml-2">
                         <i class="fa fa-user"></i> Iniciar sesión
                     </a>
 
                 <?php else: ?>
-                    <!-- LOGUEADO -->
                     <div class="nav-item dropdown ml-2">
                         <a href="#" class="nav-link dropdown-toggle d-flex align-items-center"
                         data-toggle="dropdown">
@@ -123,7 +118,6 @@ $active_page = $active_page ?? 'home';
                         </a>
 
                         <div class="dropdown-menu dropdown-menu-right">
-
                             <?php if (($_SESSION['user']['role'] ?? 'user') === 'admin'): ?>
                                 <a class="dropdown-item" href="<?= BASE_URL ?>/admin/dashboard.php">
                                     <i class="fa fa-cogs mr-2"></i> Panel Admin
@@ -133,16 +127,13 @@ $active_page = $active_page ?? 'home';
                                     <i class="fa fa-id-card mr-2"></i> Mi perfil
                                 </a>
                             <?php endif; ?>
-
                             <div class="dropdown-divider"></div>
-
                             <a class="dropdown-item text-danger" href="<?= BASE_URL ?>/auth/logout.php">
                                 <i class="fa fa-sign-out-alt mr-2"></i> Cerrar sesión
                             </a>
                         </div>
                     </div>
                 <?php endif; ?>
-
             </div>
             </div>
         </nav>
